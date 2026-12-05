@@ -1,6 +1,8 @@
 # =============================================================================
-# Clínica La Aurora · reglas del servidor web (Hostinger: LiteSpeed, compatible
-# con Apache). Next.js copia este archivo a la raíz de public_html en cada build.
+# Clínica La Aurora · reglas del servidor web (GoDaddy cPanel: Apache).
+# Next.js copia este archivo a la raíz de out/; se sube junto con el resto a
+# public_html. Es un archivo oculto: en el Administrador de archivos de cPanel
+# se ve con Configuración › "Mostrar archivos ocultos".
 # =============================================================================
 
 Options -Indexes
@@ -14,6 +16,19 @@ ErrorDocument 404 /404.html
   # salvo /.well-known/ que usa el certificado SSL.
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule (^|/)\. - [F,L]
+
+  # Dirección principal con www: clinicalaaurora.com → www.clinicalaaurora.com
+  # (conserva http/https; /.well-known/ queda libre para validar el SSL).
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^clinicalaaurora\.com$ [NC]
+  RewriteCond %{HTTPS}s ^on(s)|
+  RewriteRule ^ http%1://www.clinicalaaurora.com%{REQUEST_URI} [R=301,L]
+
+  # Forzar HTTPS: descomenta estas 3 líneas SOLO cuando https://www.clinicalaaurora.com
+  # ya abra con candado (cPanel › Estado SSL/TLS).
+  # RewriteCond %{REQUEST_URI} !^/\.well-known/
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://www.clinicalaaurora.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

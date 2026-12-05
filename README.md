@@ -9,7 +9,7 @@ Inicio ─┬─ Servicios ── /servicios/[servicio]/ ──┐
         └─ Libro de Reclamaciones (+ hoja imprimible)
 ```
 
-- **No hay servidor ni base de datos.** `npm run build` genera la carpeta `out/` (HTML, CSS, JS e imágenes), que se publica en un hosting compartido de Hostinger.
+- **No hay servidor ni base de datos.** `npm run build` genera la carpeta `out/` (HTML, CSS, JS e imágenes), que se publica en el hosting cPanel de GoDaddy.
 - **Las citas no se guardan en la web.** La reserva y el formulario de contacto abren WhatsApp con el mensaje ya armado, y la clínica confirma por ese chat.
 - **Animaciones:**
   - Carrusel de banners con fundido.
@@ -139,37 +139,39 @@ La página `/libro-de-reclamaciones/` (enlazada desde el pie) incluye:
 
 Los datos del proveedor salen de `SITE.legal`. **Complétalos antes de publicar** (ver checklist).
 
-## 6. Publicar en Hostinger (hosting compartido + GitHub)
+## 6. Publicar en GoDaddy (cPanel)
 
-```
-git push (main) ──► GitHub Actions: check + build ──► rama "deploy" (= contenido de out/)
-                                                          │ webhook
-                                                          ▼
-                                     hPanel › Git: copia la rama a public_html
-```
+Dominio: **https://www.clinicalaaurora.com** (`.env.production`). La versión sin `www` redirige a la de `www`
+(`public/.htaccess`).
 
-**Una sola vez:**
+**Cada publicación (manual):**
 
-1. **Configura el dominio** en `.env.production`.
-2. **Sube el código a GitHub** en un repositorio privado:
-   ```bash
-   git remote add origin git@github.com:<usuario>/clinica-aurora.git
-   git push -u origin main
+1. Compila: `npm run build`. Genera `out/` con el dominio de `.env.production`.
+2. Comprime el **contenido** de `out/`, no la carpeta, con el archivo oculto `.htaccess` incluido (PowerShell; usa
+   el `tar` de Windows, el de Git Bash no crea .zip):
+   ```powershell
+   cd out; tar.exe -a -cf ..\clinica-aurora-sitio.zip (Get-ChildItem -Force -Name); cd ..
    ```
-3. En GitHub, revisa **Settings › Actions › General › Workflow permissions** y elige *Read and write permissions*.
-4. Espera a que termine la acción **Deploy**. Al acabar, aparece la rama `deploy`.
-5. En **hPanel › Sitios web › (tu dominio) › Avanzado › GIT**:
-   - Deja **vacía** la carpeta `public_html`.
-   - Repositorio: el tuyo. Si es privado, usa la URL SSH con la *deploy key* que muestra hPanel.
-   - Rama: **`deploy`**. Directorio: vacío.
-   - Activa **Auto Deployment**.
-6. En **hPanel › Seguridad › SSL**, instala el certificado y activa **Forzar HTTPS**. Después descomenta `Strict-Transport-Security` en `public/.htaccess`.
+3. En **cPanel › Administrador de archivos › public_html**:
+   - Activa **Configuración › Mostrar archivos ocultos**.
+   - La primera vez, borra lo que traiga GoDaddy (p. ej. `default.html`). Deja `.well-known` y `cgi-bin` si existen.
+   - **Cargar** el `.zip` → clic derecho › **Extraer** en `public_html` (acepta sobrescribir) → borra el `.zip`.
+4. Abre el sitio con Ctrl + F5 para evitar la caché.
 
-**Desde entonces:** cada `git push` a `main` publica solo, en unos 2 minutos.
+**Una sola vez, SSL:**
 
-`public/.htaccess` configura la página 404, bloquea archivos ocultos (incluida la carpeta `.git`), añade cabeceras de seguridad y define la caché.
+1. **cPanel › Estado SSL/TLS** (o *SSL/TLS Status*): marca `clinicalaaurora.com` y `www.clinicalaaurora.com` ›
+   **Run AutoSSL**. Si tu plan no lo trae, actívalo desde **Mis productos › Certificados SSL** de GoDaddy.
+2. Cuando `https://www.clinicalaaurora.com` abra con candado, descomenta en `public/.htaccess` las 3 líneas de
+   **Forzar HTTPS** y la de `Strict-Transport-Security`, compila y vuelve a subir.
 
-**Alternativa manual:** ejecuta `npm run build` y sube el **contenido** de `out/` a `public_html`.
+**DNS:** si el dominio y el hosting están en la misma cuenta de GoDaddy, ya apuntan solos. Si no, en
+**Dominio › DNS** el registro `A @` debe tener la IP compartida del hosting (cPanel › panel derecho, *IP compartida*)
+y `CNAME www` → `@`.
+
+`public/.htaccess` configura la página 404, bloquea archivos ocultos, añade cabeceras de seguridad y define la caché.
+La acción de GitHub (`.github/workflows/deploy.yml`) verifica y compila en cada push y deja una copia de `out/` en la
+rama `deploy`.
 
 ### Demo en Netlify
 
@@ -214,9 +216,9 @@ Cada `git push` a `main` actualiza la demo. Detalles:
 ## 9. Checklist antes de publicar
 
 - [ ] **Razón social, RUC y domicilio** del Libro de Reclamaciones (`SITE.legal`). El formato que enviaron decía "ATMA PULSE CLINIC E.I.R.L.", con domicilio en Jesús María: confirmar si es la razón social correcta.
-- [ ] Dominio definitivo en `.env.production`.
+- [x] Dominio definitivo en `.env.production` (`www.clinicalaaurora.com`).
 - [ ] Confirmar qué WhatsApp recibe citas (`SITE.whatsapp.booking`) y cuál consultas (`general`).
-- [ ] Correo corporativo con el dominio nuevo (hoy `admin@limanaturalhealth.com`).
+- [ ] Correo corporativo con el dominio nuevo, p. ej. `@clinicalaaurora.com` (hoy `admin@limanaturalhealth.com`).
 - [ ] Página de política de privacidad enlazada (`components/booking/steps/PatientStep.tsx`, `TODO`).
 - [ ] Renombrar la ficha de Google ("Lima Natural Health Clinic") para que las reseñas aparezcan con la marca nueva.
 - [ ] Nombres de los dos retratos sin identificar del material (uniforme verde y uniforme beige), si se suman al staff.

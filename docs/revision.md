@@ -25,7 +25,7 @@ en el carrusel.
 5. Blog: ¿más artículos? Hoy solo existe el de acupuntura (el único de la referencia).
 6. Precios de nutrición y cuenta BCP/CCI: copiados del sitio actual; confirmar que siguen vigentes (`data/services.ts`,
    `SITE.payment`).
-7. Dominio definitivo: `.env.production` aún dice `clinicaaurora.pe` (el nombre ahora es "Clínica La Aurora").
+7. ~~Dominio definitivo~~ resuelto (2026-12-05): `www.clinicalaaurora.com` en GoDaddy cPanel.
 8. Libro de Reclamaciones: el proveedor que figura es ATMA PULSE CLINIC E.I.R.L. (RUC 20609912970, domicilio en Jesús
    María), tomado de la hoja que envió la clínica; confirmar que es la empresa que opera Clínica La Aurora.
 9. Tarifario de laboratorio (Excel de la clínica), datos a confirmar: Fosfatasa alcalina figura a S/ 41 en la lista
@@ -47,7 +47,8 @@ en el carrusel.
 - Subido a GitHub el 2026-11-21 (`4ce07f1..7532ab0`): todo lo de S3/S6, I7/I9, el cambio de nombre y el libro.
 - Código en GitHub: `github.com/ElTejoman/Clinica_aurora` (rama `main`). Demo lista para Netlify (`netlify.toml`,
   README §6 "Demo en Netlify"): falta importar el repo en Netlify (no hay acceso desde aquí).
-- Despliegue definitivo en Hostinger: pendiente (dominio + hPanel, README §6).
+- Despliegue definitivo (2026-12-05): GoDaddy cPanel, dominio `www.clinicalaaurora.com`, subida manual con .zip
+  (README §6). Pendiente: activar SSL (AutoSSL) y luego descomentar "Forzar HTTPS" y HSTS en `public/.htaccess`.
 
 **Siguiente en la revisión:** S1, S2, S4 y S5 (servicios), P2/P3/P5 (perfil), reserva R2–R5, global G1, G2 y G5.
 
