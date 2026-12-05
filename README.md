@@ -9,7 +9,7 @@ Inicio ─┬─ Servicios ── /servicios/[servicio]/ ──┐
         └─ Libro de Reclamaciones (+ hoja imprimible)
 ```
 
-- **No hay servidor ni base de datos.** `npm run build` genera la carpeta `out/` (HTML, CSS, JS e imágenes), que se publica en el hosting cPanel de GoDaddy.
+- **No hay servidor ni base de datos.** `npm run build` genera la carpeta `out/` (HTML, CSS, JS e imágenes), que se publica en Netlify con el dominio `www.clinicalaaurora.com`.
 - **Las citas no se guardan en la web.** La reserva y el formulario de contacto abren WhatsApp con el mensaje ya armado, y la clínica confirma por ese chat.
 - **Animaciones:**
   - Carrusel de banners con fundido.
@@ -139,53 +139,34 @@ La página `/libro-de-reclamaciones/` (enlazada desde el pie) incluye:
 
 Los datos del proveedor salen de `SITE.legal`. **Complétalos antes de publicar** (ver checklist).
 
-## 6. Publicar en GoDaddy (cPanel)
+## 6. Publicar (Netlify + dominio en GoDaddy)
 
-Dominio: **https://www.clinicalaaurora.com** (`.env.production`). La versión sin `www` redirige a la de `www`
-(`public/.htaccess`).
+Sitio: **https://www.clinicalaaurora.com**. Se aloja en Netlify; el dominio está registrado en GoDaddy, que solo
+guarda el DNS. Todo lo de Netlify está en `netlify.toml`.
 
-**Cada publicación (manual):**
+**Cada publicación:** `git push` a `main`. Netlify compila con `.env.production` y publica en 1 o 2 minutos.
 
-1. Compila: `npm run build`. Genera `out/` con el dominio de `.env.production`.
-2. Comprime el **contenido** de `out/`, no la carpeta, con el archivo oculto `.htaccess` incluido (PowerShell; usa
-   el `tar` de Windows, el de Git Bash no crea .zip):
-   ```powershell
-   cd out; tar.exe -a -cf ..\clinica-aurora-sitio.zip (Get-ChildItem -Force -Name); cd ..
-   ```
-3. En **cPanel › Administrador de archivos › public_html**:
-   - Activa **Configuración › Mostrar archivos ocultos**.
-   - La primera vez, borra lo que traiga GoDaddy (p. ej. `default.html`). Deja `.well-known` y `cgi-bin` si existen.
-   - **Cargar** el `.zip` → clic derecho › **Extraer** en `public_html` (acepta sobrescribir) → borra el `.zip`.
-4. Abre el sitio con Ctrl + F5 para evitar la caché.
+**Una sola vez:**
 
-**Una sola vez, SSL:**
+1. Netlify › **Add new site › Import an existing project › GitHub** › este repositorio, rama **`main`**. No cambies
+   el comando ni la carpeta: salen de `netlify.toml`.
+2. Netlify › **Domain management › Add a domain** › `www.clinicalaaurora.com`. Netlify añade también
+   `clinicalaaurora.com` y lo redirige a www.
+3. GoDaddy › **Dominios › clinicalaaurora.com › DNS**, con los valores que muestra Netlify en
+   *Pending DNS verification*:
+   - `A` · `@` → IP del balanceador de Netlify (borra el `A @` "Parked" de GoDaddy y cualquier `AAAA @`).
+   - `CNAME` · `www` → `<tu-sitio>.netlify.app`.
+   - No toques los registros `MX`/`TXT` de correo.
+4. Cuando el DNS propague, Netlify emite el certificado HTTPS solo (**Domain management › HTTPS**).
 
-1. **cPanel › Estado SSL/TLS** (o *SSL/TLS Status*): marca `clinicalaaurora.com` y `www.clinicalaaurora.com` ›
-   **Run AutoSSL**. Si tu plan no lo trae, actívalo desde **Mis productos › Certificados SSL** de GoDaddy.
-2. Cuando `https://www.clinicalaaurora.com` abra con candado, descomenta en `public/.htaccess` las 3 líneas de
-   **Forzar HTTPS** y la de `Strict-Transport-Security`, compila y vuelve a subir.
+Detalles:
 
-**DNS:** si el dominio y el hosting están en la misma cuenta de GoDaddy, ya apuntan solos. Si no, en
-**Dominio › DNS** el registro `A @` debe tener la IP compartida del hosting (cPanel › panel derecho, *IP compartida*)
-y `CNAME www` → `@`.
-
-`public/.htaccess` configura la página 404, bloquea archivos ocultos, añade cabeceras de seguridad y define la caché.
-La acción de GitHub (`.github/workflows/deploy.yml`) verifica y compila en cada push y deja una copia de `out/` en la
-rama `deploy`.
-
-### Demo en Netlify
-
-Para mostrar el sitio (y probar la reserva) antes de tener el dominio. Todo se configura en `netlify.toml`:
-
-1. En Netlify: **Add new site › Import an existing project › GitHub** y elige este repositorio.
-2. Rama **`main`**. Netlify lee el comando y la carpeta (`out`) de `netlify.toml`; no cambies nada y pulsa **Deploy**.
-3. Opcional: **Site configuration › Change site name** (p. ej. `clinica-aurora-demo` → `clinica-aurora-demo.netlify.app`).
-
-Cada `git push` a `main` actualiza la demo. Detalles:
-
-- Compila con `NEXT_PUBLIC_SITE_URL` = URL de la demo, así las canónicas, el sitemap y la vista previa al compartir apuntan a ella.
-- Envía `X-Robots-Tag: noindex`: Google no indexa la demo.
-- La reserva y los formularios abren WhatsApp hacia los **números reales** de la clínica (`SITE.whatsapp`): avisa a quien la pruebe.
+- Los *deploy previews* y ramas compilan con su propia URL de Netlify, no con el dominio.
+- La reserva y los formularios abren WhatsApp hacia los **números reales** de la clínica (`SITE.whatsapp`).
+- **Alternativa con hosting Apache/cPanel:** `npm run build` y sube el **contenido** de `out/` (incluido el oculto
+  `.htaccess`) a `public_html`. `public/.htaccess` ya trae la 404, la redirección a www, cabeceras de seguridad y caché.
+- La acción de GitHub (`.github/workflows/deploy.yml`) verifica y compila en cada push y deja una copia de `out/` en la
+  rama `deploy`.
 
 ## 7. SEO, accesibilidad y rendimiento
 

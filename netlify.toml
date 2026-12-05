@@ -1,27 +1,32 @@
 # =============================================================================
-# Demo en Netlify (el sitio definitivo va en GoDaddy cPanel: ver README §6)
+# Sitio en Netlify: https://www.clinicalaaurora.com (README §6)
 #
-#   Netlify › Add new site › Import from GitHub › este repositorio, rama main.
-#   No hay que configurar nada más: todo sale de este archivo.
+#   Netlify › este repositorio, rama main. Cada push a main publica.
 #
 # - Sitio 100 % estático: `next build` genera out/ (output: "export").
-# - NEXT_PUBLIC_SITE_URL toma la URL de la demo ($URL, la pone Netlify), así
-#   las canónicas, el sitemap y la vista previa al compartir apuntan a la demo
-#   y no al dominio definitivo (que aún no existe).
-# - X-Robots-Tag: noindex → Google no indexa la demo (evita contenido duplicado
-#   cuando se publique el dominio real).
+# - Producción compila con el dominio de .env.production (canónicas, sitemap y
+#   vista previa al compartir apuntan a www.clinicalaaurora.com). Los deploy
+#   previews y ramas usan su propia URL de Netlify.
+# - El dominio sin www y *.netlify.app redirigen a www (lo hace Netlify al
+#   marcar www.clinicalaaurora.com como dominio principal).
+# - HTTPS: certificado automático de Netlify (Let's Encrypt).
 # =============================================================================
 
 [build]
-  command = "NEXT_PUBLIC_SITE_URL=${URL:-$DEPLOY_PRIME_URL} npm run build"
+  command = "npm run build"
   publish = "out"
+
+[context.deploy-preview]
+  command = "NEXT_PUBLIC_SITE_URL=$DEPLOY_PRIME_URL npm run build"
+
+[context.branch-deploy]
+  command = "NEXT_PUBLIC_SITE_URL=$DEPLOY_PRIME_URL npm run build"
 
 # Node: se toma de .nvmrc.
 
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"

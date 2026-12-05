@@ -2,8 +2,8 @@
 # Verificación y compilación en cada push (CI)
 #
 #   push a main → verifica y compila el sitio estático (out/)
-#               → publica out/ en la rama "deploy" (copia de lo que se sube
-#                 a public_html de GoDaddy; la subida es manual: README §6)
+#               → publica out/ en la rama "deploy" (copia del sitio compilado;
+#                 el sitio en vivo lo publica Netlify: README §6)
 #
 # El dominio se configura en .env.production (NEXT_PUBLIC_SITE_URL).
 # =============================================================================
