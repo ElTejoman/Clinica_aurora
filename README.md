@@ -148,8 +148,8 @@ guarda el DNS. Todo lo de Netlify está en `netlify.toml`.
 
 > **Modo "en construcción" (activo desde el 2026-12-09).** Producción publica solo `maintenance/`: una pantalla
 > estática con el sello de la clínica (respiración guiada de 1 minuto que hace amanecer el cielo), WhatsApp de citas y
-> consultas, dirección, horario y redes. Cualquier otra ruta redirige al inicio (`maintenance/_redirects`) y la pantalla
-> no se indexa (`maintenance/_headers`). Los *deploy previews* y ramas siguen mostrando el sitio completo.
+> consultas, dirección, horario y redes. Cualquier otra ruta muestra la misma pantalla (se copia como `404.html`) y nada
+> se indexa (`maintenance/_headers`). Los *deploy previews* y ramas siguen mostrando el sitio completo.
 > **Para reactivar el sitio:** borra el bloque `[context.production]` de `netlify.toml` y haz push.
 
 **Una sola vez:**
