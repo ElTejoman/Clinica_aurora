@@ -16,6 +16,16 @@
   command = "npm run build"
   publish = "out"
 
+# -----------------------------------------------------------------------------
+# MODO "EN CONSTRUCCIÓN" (activo): producción publica solo maintenance/
+# (una pantalla estática con contacto por WhatsApp); el resto de rutas
+# redirige al inicio (maintenance/_redirects) y no se indexa (_headers).
+# Se compila igual el sitio completo, así un error de código sigue saltando.
+# ➜ Para volver a publicar el sitio: borra este bloque [context.production].
+# -----------------------------------------------------------------------------
+[context.production]
+  command = "npm run build && rm -rf out && cp -R maintenance out"
+
 [context.deploy-preview]
   command = "NEXT_PUBLIC_SITE_URL=$DEPLOY_PRIME_URL npm run build"
 
