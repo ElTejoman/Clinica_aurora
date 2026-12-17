@@ -5,7 +5,7 @@ Cada sección tiene un código; al dar un comentario, menciónalo (p. ej. "I3: �
 
 **Estados:** ⬜ pendiente de revisar · 🔄 en cambios · ✅ aprobado
 
-## Estado al día (actualizado: 2026-12-09)
+## Estado al día (actualizado: 2026-12-17)
 
 **Avance de la revisión:** 5 aprobadas ✅ (G4, I2, I3, I5, I6) · 17 en cambios 🔄 · 15 sin revisar ⬜ (de 37 secciones; C1 se eliminó).
 
@@ -47,8 +47,8 @@ en el carrusel.
 - Subido a GitHub el 2026-11-21 (`4ce07f1..7532ab0`): todo lo de S3/S6, I7/I9, el cambio de nombre y el libro.
 - Código en GitHub: `github.com/ElTejoman/Clinica_aurora` (rama `main`). Demo lista para Netlify (`netlify.toml`,
   README §6 "Demo en Netlify"): falta importar el repo en Netlify (no hay acceso desde aquí).
-- Sitio DESACTIVADO a pedido del cliente (2026-12-09): producción muestra la pantalla "en construcción"
-  (`maintenance/`); para reactivarlo, borrar `[context.production]` de `netlify.toml` (README §6).
+- Sitio reactivado (2026-12-17) tras estar "en construcción" del 2026-12-09 al 2026-12-17. La pantalla sigue en
+  `maintenance/`; se activa descomentando `[context.production]` en `netlify.toml` (README §6).
 - Despliegue definitivo (2026-12-05): Netlify con el dominio `www.clinicalaaurora.com` (registrado en GoDaddy; el
   GoDaddy de la clínica es WordPress administrado para limanaturalhealth.com, sin cPanel). README §6. DNS y
   certificado HTTPS listos; pendiente: que Netlify use www como dominio principal y redirigir limanaturalhealth.com.

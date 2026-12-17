@@ -146,11 +146,11 @@ guarda el DNS. Todo lo de Netlify está en `netlify.toml`.
 
 **Cada publicación:** `git push` a `main`. Netlify compila con `.env.production` y publica en 1 o 2 minutos.
 
-> **Modo "en construcción" (activo desde el 2026-12-09).** Producción publica solo `maintenance/`: una pantalla
+> **Modo "en construcción" (inactivo; se usó del 2026-12-09 al 2026-12-17).** `maintenance/` es una pantalla
 > estática con el sello de la clínica (respiración guiada de 1 minuto que hace amanecer el cielo), WhatsApp de citas y
-> consultas, dirección, horario y redes. Cualquier otra ruta muestra la misma pantalla (se copia como `404.html`) y nada
-> se indexa (`maintenance/_headers`). Los *deploy previews* y ramas siguen mostrando el sitio completo.
-> **Para reactivar el sitio:** borra el bloque `[context.production]` de `netlify.toml` y haz push.
+> consultas, dirección, horario y redes. Para "desactivar" el sitio, descomenta el bloque `[context.production]` de
+> `netlify.toml` y haz push: producción publica solo esa pantalla, toda otra ruta la muestra como `404.html` y nada se
+> indexa. Los *deploy previews* y ramas siguen mostrando el sitio completo. Para volver, coméntalo otra vez.
 
 **Una sola vez:**
 

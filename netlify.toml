@@ -17,15 +17,13 @@
   publish = "out"
 
 # -----------------------------------------------------------------------------
-# MODO "EN CONSTRUCCIÓN" (activo): producción publica solo maintenance/
-# (una pantalla estática con contacto por WhatsApp). Cualquier otra ruta
-# muestra la misma pantalla como 404.html (Netlify ignora _redirects con el
-# soporte de Next.js) y nada se indexa (maintenance/_headers).
-# Se compila igual el sitio completo, así un error de código sigue saltando.
-# ➜ Para volver a publicar el sitio: borra este bloque [context.production].
+# MODO "EN CONSTRUCCIÓN" (inactivo desde el 2026-12-17). Para activarlo,
+# descomenta estas 2 líneas: producción publicará solo maintenance/ (pantalla
+# estática con contacto por WhatsApp), toda otra ruta mostrará la misma
+# pantalla como 404.html y nada se indexará (maintenance/_headers).
 # -----------------------------------------------------------------------------
-[context.production]
-  command = "npm run build && rm -rf out && cp -R maintenance out && cp out/index.html out/404.html"
+# [context.production]
+#   command = "npm run build && rm -rf out && cp -R maintenance out && cp out/index.html out/404.html"
 
 [context.deploy-preview]
   command = "NEXT_PUBLIC_SITE_URL=$DEPLOY_PRIME_URL npm run build"
