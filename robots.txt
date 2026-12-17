@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /reservar/
+
+Sitemap: https://www.clinicalaaurora.com/sitemap.xml
